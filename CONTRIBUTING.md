@@ -1,4 +1,4 @@
-# Contributing to OverPlayer
+# Contributing to OpenWebRadio
 
 Thanks for your interest in contributing! Here's how to get started.
 
@@ -19,6 +19,8 @@ src/
   types.ts          # TypeScript interfaces
   OverPlayer.tsx    # Main player component
   useOverPlayer.ts  # Headless hook (no UI)
+  persist.ts        # Session storage, ordering, volume and live-detection helpers
+tests/              # Vitest suites (run in Node, jsdom for the DOM ones)
 docs/
   index.html        # GitHub Pages demo
   audio/            # Demo tracks
@@ -31,13 +33,13 @@ docs/
 | `npm run dev` | Watch mode with tsup |
 | `npm run build` | Production build (CJS + ESM + types) |
 | `npm run typecheck` | TypeScript type checking |
-| `npm run lint` | ESLint |
+| `npm test` | Unit tests (Vitest), including a server render of the built bundle |
 
 ## Pull Requests
 
 1. Fork the repo and create a branch from `main`
 2. Make your changes
-3. Run `npm run typecheck` and `npm run build` to ensure everything compiles
+3. Run `npm run typecheck`, `npm run build` and `npm test`; CI runs the same three steps
 4. Open a PR with a clear description of what you changed and why
 
 ## Guidelines

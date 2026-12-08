@@ -1,3 +1,5 @@
+# OpenWebRadio
+
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://github.com/GameOwerMedia/OpenWebRadio/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/GameOwerMedia/OpenWebRadio/actions/workflows/ci.yml/badge.svg"></a>
@@ -22,13 +24,27 @@ Putting music or a radio stream on a website looks like one `<audio>` tag until 
 
 ## Install
 
-`@gameowermedia/overplayer` is not on the npm registry yet. Install it from GitHub. npm runs the `prepare` script, which builds `dist/` before the package is packed:
+The package is not on the npm registry yet, so install it straight from GitHub. npm clones the repository, installs its dev dependencies, runs the `prepare` script to build `dist/`, and links the result into your `node_modules`:
 
 ```bash
 npm install github:GameOwerMedia/OpenWebRadio
 ```
 
-The import name is `@gameowermedia/overplayer`. A registry release uses the same import. CI publishes when a `v*` tag is pushed; no release tag has been pushed yet.
+The machine that runs the install needs git and a current Node (CI and the install check use Node 22; the test runner needs Node 20 or newer). Pin a branch, tag or commit with a suffix such as `#main` or `#<commit-sha>`.
+
+Recent npm versions may print an `install-scripts` warning about the `prepare` script. It is only a warning; the build still runs and `dist/` is created. If your setup blocks install scripts, build from a clone instead: `git clone`, `npm ci`, `npm run build`, then `npm install ../OpenWebRadio`.
+
+### Names
+
+The project goes by three names. All three are intentional and none of them will change in a 1.x release:
+
+| Name | Where | What it is |
+|---|---|---|
+| **OpenWebRadio** | repository, demo page, default `brandLabel` | the project |
+| `@gameowermedia/overplayer` | `package.json`, `import` statements | the package id |
+| `OverPlayer`, `useOverPlayer` | your code | the component and the headless hook |
+
+A registry release would keep the same package id, so the `import` lines in this README stay valid when it happens.
 
 ## Quick start
 
@@ -90,7 +106,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 | `storageKey` | `string` | `"overplayer"` | key for the shared audio element and `sessionStorage`; use a different one per player |
 | `accentColor` | `string` | `"#00e5ff"` | primary accent |
 | `accentColorAlt` | `string` | `"#ff2d7b"` | secondary accent |
-| `brandLabel` | `string` | `"OverPlayer"` | label shown in the bar |
+| `brandLabel` | `string` | `"OpenWebRadio"` | label shown in the bar |
 | `subtitle` | `string` | - | text next to the track title |
 | `className` | `string` | - | extra CSS class on the root |
 | `footer` | `ReactNode` | - | custom element below the player |
@@ -188,7 +204,7 @@ npm run typecheck    # tsc --noEmit
 npm test             # unit tests, including a server render
 ```
 
-CI type-checks, tests, and builds on Node 18, 20 and 22. Pushing a `v*` tag runs the npm publish job (no tag has been pushed yet, and the job needs an `NPM_TOKEN` secret). See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
+CI runs on Ubuntu with Node 22: type check, build, then the test suite. Pushing a `v*` tag also runs the npm publish job (no tag has been pushed yet, and the job needs an `NPM_TOKEN` repository secret). See [CONTRIBUTING.md](CONTRIBUTING.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

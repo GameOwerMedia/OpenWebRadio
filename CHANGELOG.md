@@ -12,6 +12,11 @@ All notable changes to OpenWebRadio will be documented in this file.
 - The package description and keywords no longer claim podcast or HLS support.
 - The `types` export condition is visible to TypeScript.
 
+### Changed
+- The default `brandLabel` is now `"OpenWebRadio"`, as the 1.2.0 notes already said. The component and hook keep the names `OverPlayer` and `useOverPlayer`, and the package id stays `@gameowermedia/overplayer`.
+- The demo page links to the GitHub install instructions instead of a missing npm page.
+- CI runs one job on Node 22 (type check, build, test) instead of a Node 18, 20 and 22 matrix. The old matrix failed on Node 18 because the test runner could not load its config; the config is now `vitest.config.mts`.
+
 ### Added
 - `prepare` builds `dist/`, so `npm install github:GameOwerMedia/OpenWebRadio` installs a built package.
 - CI runs the test suite, and a push of a `v*` tag triggers the publish workflow.

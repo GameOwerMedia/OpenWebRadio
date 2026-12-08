@@ -28,7 +28,7 @@ export interface OverPlayerProps {
   accentColor?: string;
   /** Secondary accent color for visualizer alternation (default: "#ff2d7b") */
   accentColorAlt?: string;
-  /** Label shown on the right side of the expanded player (default: "OverPlayer") */
+  /** Label shown on the right side of the expanded player (default: "OpenWebRadio") */
   brandLabel?: string;
   /** Optional subtitle shown next to track title */
   subtitle?: string;

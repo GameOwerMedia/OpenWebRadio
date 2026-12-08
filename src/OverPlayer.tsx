@@ -392,7 +392,7 @@ export function OverPlayer({
   storageKey = "overplayer",
   accentColor = "#00e5ff",
   accentColorAlt = "#ff2d7b",
-  brandLabel = "OverPlayer",
+  brandLabel = "OpenWebRadio",
   subtitle,
   className,
   footer,
